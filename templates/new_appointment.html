@@ -1,0 +1,37 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>New Appointment</title>
+    <style>
+        body { font-family: sans-serif; margin: 2rem; }
+        form { display: grid; gap: .75rem; max-width: 400px; }
+        .error { color: #b00; margin-bottom: .5rem; }
+        a { margin-top: 1rem; display: inline-block; }
+    </style>
+</head>
+<body>
+    <h2>New Appointment</h2>
+    {% if error %}<div class="error">{{ error }}</div>{% endif %}
+    <form method="post">
+        <label>Patient
+            <select name="patient_id" required>
+                {% for p in patients %}
+                <option value="{{ p.id }}">{{ p.name }} ({{ p.phone }})</option>
+                {% endfor %}
+            </select>
+        </label>
+        <label>Doctor
+            <select name="doctor_id" required>
+                {% for d in doctors %}
+                <option value="{{ d.id }}">{{ d.name }} ({{ d.department }})</option>
+                {% endfor %}
+            </select>
+        </label>
+        <label>Date <input type="date" name="date" required></label>
+        <label>Time <input type="time" name="time" step="1800" min="09:00" max="17:00" required></label>
+        <button type="submit">Create</button>
+    </form>
+    <a href="/ui/appointments">Back to appointments</a>
+</body>
+</html>
